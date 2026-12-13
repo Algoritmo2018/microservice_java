@@ -1,0 +1,27 @@
+server:
+  port: 8765
+
+spring:
+  application:
+    name: edge
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:1111/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+
+zuul:
+  routes:
+    service01:
+      path: /service01/**
+      serviceId: service01
+      stripPrefix: true
+    service02:
+      path: /service02/**
+      serviceId: service02
+      stripPrefix: true
+    echo:
+      path: /mtn/**
+      serviceId: service01
